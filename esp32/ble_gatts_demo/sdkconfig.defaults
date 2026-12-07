@@ -1,0 +1,35 @@
+# ============================================================================
+# BLE GATT Echo 例程默认配置（ESP32-C61 + ESP-IDF 5.5）
+# ----------------------------------------------------------------------------
+# 原则：只写「刻意改过的项」，其余全部走 IDF 默认值（与主工程同一风格）。
+# set-target 重新生成 sdkconfig 时，本文件内容自动生效。
+# ============================================================================
+
+# ---------- 蓝牙：NimBLE 主机栈，裁剪为 Peripheral（从机）+ Broadcaster（广播者） ----------
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+# ⚠ 必须显式选中控制器：IDF 5.5 新增 BT_CONTROLLER 选择项，重新生成配置时若未显式选中，
+# 可能落到 Disabled → 主机 HCI 无人应答，反复报 "HCI request timed out; controller unresponsive"
+# （主工程 2026-08 实测踩坑，学习时记住这条能省半天调试时间）
+CONFIG_BT_CONTROLLER_ENABLED=y
+# 单连接：echo 场景同时只服务一部手机
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+# NimBLE 主机事件任务栈（协议栈内部任务，处理 GAP/GATT 事件回调）
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=4096
+# 只保留从机 + 广播角色，砍掉主机（Central）/观察者角色以省内存
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+# 首选 ATT MTU=256：单包可传 253 字节有效数据（MTU-3 是 ATT 协议头开销），
+# 不配则默认 23（BLE 最低值），echo 大块数据要拆很多包
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=256
+
+# ---------- 控制台/日志：走芯片原生 USB-Serial-JTAG ----------
+# C61 开发板只引出 USB 口（USB-Serial-JTAG 外设），没有独立 UART 转换芯片；
+# UART0 由此空出来。monitor 直接看日志。
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# ---------- Flash：C61 开发板为 8MB ----------
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
