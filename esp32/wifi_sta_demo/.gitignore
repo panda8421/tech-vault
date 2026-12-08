@@ -1,0 +1,7 @@
+# 构建产物
+build/
+
+# sdkconfig 含 menuconfig 里填的真实 SSID / 密码，不入库
+# （空白模板见 sdkconfig.defaults，凭据只在本地 sdkconfig）
+sdkconfig
+sdkconfig.old

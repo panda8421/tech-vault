@@ -1,0 +1,29 @@
+# ============================================================================
+# WiFi STA 例程的用户级配置（idf.py menuconfig 里出现独立菜单）
+# ----------------------------------------------------------------------------
+# 原则：真实 SSID / 密码只进 sdkconfig，不进源码；sdkconfig 已被 .gitignore 排除，
+#       不会把密码推到公开仓库。
+# ============================================================================
+
+menu "WiFi STA Demo 配置"
+
+    config DEMO_WIFI_SSID
+        string "要连接的 WiFi 名称（SSID）"
+        default "my-ssid"
+        help
+            路由器的 SSID。填在 menuconfig 里，编译进固件。
+
+    config DEMO_WIFI_PASSWORD
+        string "WiFi 密码"
+        default "my-password"
+        help
+            路由器的 WPA2 密码。填在 menuconfig 里，编译进固件。
+
+    config DEMO_HTTP_URL
+        string "连上 WiFi 后要请求的 URL"
+        default "http://example.com/"
+        help
+            拿到 IP 后发一个 HTTP GET 到这个地址，用于证明"真能上网"。
+            默认 example.com：响应极小、全球可达、无 HTTPS 证书负担。
+
+endmenu
