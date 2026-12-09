@@ -9,6 +9,9 @@
 科普图片/*.webp
 科普图片/*.bmp
 
+# ESP-IDF 编译产物（各例程的 build 目录）
+esp32/*/build/
+
 # 压缩包
 *.zip
 *.rar
