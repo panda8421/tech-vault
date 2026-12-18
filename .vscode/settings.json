@@ -1,0 +1,14 @@
+{
+    // C/C++ 代码跳转配置：告诉扩展去哪读"编译数据库"
+    // 里面有每个源文件的完整 include 路径和宏定义（含 IDF 源码目录），
+    // 有了它 Ctrl+Click 才能跳进 esp_netif_init() 等协议栈实现。
+    // 多个例程时改指到对应工程的 build/compile_commands.json（同一时间生效一份）。
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/esp32/wifi_sta_demo/build/compile_commands.json",
+    // IDF 源码不在工作区内，显式排除会让搜索结果更干净
+    "search.exclude": {
+        "**/build": true
+    },
+    "files.watcherExclude": {
+        "**/esp-idf-v5.5/**": true
+    }
+}
